@@ -1,4 +1,4 @@
-KRIS LAURENCE MOLINO: <!DOCTYPE html>
+DEVELOPER: Kris Laurence Molino: <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -12,17 +12,68 @@ body {
   text-align: center;
   font-family: Arial, sans-serif;
   padding: 40px 15px;
+  min-height: 100vh;
+  overflow-x: hidden;
 }
 .snow {
   position: fixed;
   top: 0; left: 0;
   width: 100%; height: 100%;
   pointer-events: none;
-  z-index: 1;
+  z-index: 0;
 }
-h1 { color: #ffd700; font-size: 44px; margin: 20px 0; text-shadow: 3px 3px 6px #000; position: relative; z-index: 2; }
-h2 { color: #fff; font-size: 30px; margin: 15px 0; position: relative; z-index: 2; }
-p { font-size: 19px; margin: 12px 0; line-height: 1.7; position: relative; z-index: 2; }
+h1 { color: #ffd700; font-size: 44px; margin: 20px 0; text-shadow: 3px 3px 6px #000; position: relative; z-index: 10; }
+h2 { color: #fff; font-size: 30px; margin: 15px 0; position: relative; z-index: 10; }
+p { font-size: 19px; margin: 12px 0; line-height: 1.7; position: relative; z-index: 10; }
+
+#pasko-hub {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 16px 22px;
+  margin: 18px auto;
+  border-radius: 16px;
+  background: rgba(13, 43, 30, 0.92);
+  border: 2px solid #ffd700;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+  position: relative;
+  z-index: 20;
+}
+.pasko-brand {
+  font-size: 18px;
+  font-weight: bold;
+  letter-spacing: 0.04em;
+  color: #ffd700;
+}
+.pasko-credit {
+  font-size: 13px;
+  color: #fff8e7;
+}
+.pasko-controls {
+  display: inline-flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+}
+#tugtog-btn {
+  background: #ffd700;
+  color: #8b0000;
+  padding: 12px 28px;
+  border: none;
+  border-radius: 50px;
+  font-size: 18px;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+}
+#lakas-ng-tunog {
+  width: 130px;
+  accent-color: #ffd700;
+  cursor: pointer;
+}
+
 .btn {
   display: inline-block;
   background: #ffd700;
@@ -35,21 +86,31 @@ p { font-size: 19px; margin: 12px 0; line-height: 1.7; position: relative; z-ind
   margin: 10px;
   cursor: pointer;
   position: relative;
-  z-index: 2;
-  box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+  z-index: 20;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
 }
-.amount-btn { background: #fff; color: #8b0000; padding: 12px 22px; font-size: 18px; margin: 8px; }
+.amount-btn {
+  background: #fff;
+  color: #8b0000;
+  padding: 12px 22px;
+  font-size: 18px;
+  margin: 8px;
+}
+.amount-btn.active {
+  background: #ffd700;
+  color: #8b0000;
+}
 .countdown {
-  background: rgba(0,0,0,0.35);
+  background: rgba(0, 0, 0, 0.35);
   padding: 28px;
   border-radius: 20px;
   margin: 35px auto;
   max-width: 520px;
   position: relative;
-  z-index: 2;
+  z-index: 10;
 }
-.time { display: inline-block; margin: 10px; font-size: 34px; font-weight: bold; color: #ffd700; }
-.section { margin: 45px 0; position: relative; z-index: 2; }
+.time { display: inline-block; margin: 10px 6px 10px 12px; font-size: 34px; font-weight: bold; color: #ffd700; }
+.section { margin: 45px 0; position: relative; z-index: 10; }
 .namamasko { font-size: 28px; color: #ffd700; font-weight: bold; margin: 20px 0; }
 .qr-code {
   width: 240px; height: 240px;
@@ -58,6 +119,8 @@ p { font-size: 19px; margin: 12px 0; line-height: 1.7; position: relative; z-ind
   border-radius: 15px;
   margin: 20px auto;
   display: block;
+  position: relative;
+  z-index: 10;
 }
 .gcash-name { font-size: 22px; color: #ffd700; font-weight: bold; }
 </style>
@@ -72,11 +135,23 @@ p { font-size: 19px; margin: 12px 0; line-height: 1.7; position: relative; z-ind
 <p>Welcome to our Christmas Caroling 2026!</p>
 <p>Let the magic of Christmas begin! 🎅</p>
 
-<button class="btn" onclick="playMusic()">▶ PLAY MUSIC</button>
-
-<audio id="bgMusic" loop>
-  <source src="carol.mp3" type="audio/mpeg">
-
+<section id="pasko-hub">
+  <span class="pasko-brand">KL MOBILE FIX</span>
+  <span class="pasko-credit">develop by kris laurence molino</span>
+  <div class="pasko-controls">
+    <button id="tugtog-btn" type="button">Play</button>
+    <input
+      id="lakas-ng-tunog"
+      type="range"
+      min="0"
+      max="1"
+      step="0.1"
+      value="0.5"
+      aria-label="Volume"
+    >
+  </div>
+</section>
+<audio id="himig-file" src="carol.mp3" preload="metadata" loop></audio>
 
 <div class="countdown">
   <h3>🎅 Holiday Countdown</h3>
@@ -94,16 +169,16 @@ p { font-size: 19px; margin: 12px 0; line-height: 1.7; position: relative; z-ind
   <p>All Christmas Songs in One! 🎵</p>
   <p>Click the button and enjoy! 🔊</p>
 </div>
-
-<div class="section">
-  <h2>🙏 Send Your Love & Blessings</h2>
+[12/24/2026 2:03 AM] kris: <div class="section">
+  <h2>🙏 Send Your Love &amp; Blessings</h2>
   <p>Namamasko po! Kung kayo po ay masaya sa aming caroling, pwede po kayong magpadala ng kahit anong halaga! 🥰</p>
-  
-  <button class="btn amount-btn">₱20</button>
-  <button class="btn amount-btn">₱50</button>
-  <button class="btn amount-btn">₱100</button>
-  <button class="btn amount-btn">₱200</button>
-  <button class="btn amount-btn">₱500</button>
+
+  <button class="btn amount-btn" type="button">₱20</button>
+  <button class="btn amount-btn" type="button">₱50</button>
+  <button class="btn amount-btn" type="button">₱100</button>
+  <button class="btn amount-btn" type="button">₱200</button>
+  <button class="btn amount-btn" type="button">₱500</button>
+  <p id="selected-amount"></p>
 
   <img src="gcash.png" class="qr-code" alt="GCash QR">
   <p class="gcash-name">GCash: KRIS LAURENCE</p>
@@ -118,33 +193,77 @@ p { font-size: 19px; margin: 12px 0; line-height: 1.7; position: relative; z-ind
   <h2>🎉 AND HAPPY NEW YEAR 2027! 🎆</h2>
   <p>🛠️ KL MOBILE FIX</p>
   <p>Your Trusted Cellphone Technician</p>
+  <p>develop by kris laurence molino</p>
   <p>❤️ From our family to yours</p>
   <p>🙏 Salamat po sa lahat ng pagmamahal at suporta!</p>
 </div>
 
 <script>
-function playMusic() {
-  var audio = document.getElementById("bgMusic");
-  audio.play();
-}
+const awit = document.getElementById("himig-file");
+const vol = document.getElementById("lakas-ng-tunog");
+const btn = document.getElementById("tugtog-btn");
+
+awit.volume = Number(vol.value);
+
+vol.addEventListener("input", () => {
+  awit.volume = Number(vol.value);
+});
+
+btn.addEventListener("click", async () => {
+  if (awit.paused) {
+    try {
+      await awit.play();
+    } catch (err) {
+      alert("Hindi ma-play ang carol.mp3. Siguraduhing nasa parehong folder ito at pindutin ulit.");
+    }
+  } else {
+    awit.pause();
+  }
+});
+
+awit.addEventListener("play", () => {
+  btn.textContent = "Pause";
+});
+
+awit.addEventListener("pause", () => {
+  btn.textContent = "Play";
+});
+
+const amountButtons = document.querySelectorAll(".amount-btn");
+const selectedAmount = document.getElementById("selected-amount");
+amountButtons.forEach((button) => {
+  button.addEventListener("click", () => {
+    amountButtons.forEach((b) => b.classList.remove("active"));
+    button.classList.add("active");
+    selectedAmount.textContent = Napiling halaga: ${button.textContent} — i-scan ang GCash QR sa ibaba.;
+  });
+});
 
 const christmas = new Date("Dec 25, 2026 00:00:00").getTime();
-setInterval(() => {
-  const now = new Date().getTime();
-  const diff = christmas - now;
+function updateCountdown() {
+  const now = Date.now();
+  const diff = Math.max(0, christmas - now);
   const d = Math.floor(diff / (1000 * 60 * 60 * 24));
-  const h = Math.
-[12/24/2026 1:37 AM] kris: floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+  const h = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
   const m = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
   const s = Math.floor((diff % (1000 * 60)) / 1000);
-  document.getElementById("days").innerText = String(d).padStart(2,"0");
-  document.getElementById("hours").innerText = String(h).padStart(2,"0");
-  document.getElementById("mins").innerText = String(m).padStart(2,"0");
-  document.getElementById("secs").innerText = String(s).padStart(2,"0");
-}, 1000);
+  document.getElementById("days").innerText = String(d).padStart(2, "0");
+  document.getElementById("hours").innerText = String(h).padStart(2, "0");
+  document.getElementById("mins").innerText = String(m).padStart(2, "0");
+  document.getElementById("secs").innerText = String(s).padStart(2, "0");
+}
+updateCountdown();
+setInterval(updateCountdown, 1000);
+
+const styleSheet = document.createElement("style");
+styleSheet.innerText = `
+@keyframes fall {
+  to { transform: translateY(105vh); }
+}`;
+document.head.appendChild(styleSheet);
 
 const snowContainer = document.getElementById("snow");
-for(let i=0; i<50; i++) {
+for (let i = 0; i < 50; i++) {
   const snow = document.createElement("div");
   snow.innerHTML = "❄";
   snow.style.position = "absolute";
@@ -156,13 +275,6 @@ for(let i=0; i<50; i++) {
   snow.style.animation = fall ${Math.random() * 5 + 3}s linear infinite;
   snowContainer.appendChild(snow);
 }
-
-const styleSheet = document.createElement("style");
-styleSheet.innerText = `
-@keyframes fall {
-  to { transform: translateY(100vh); }
-}`;
-document.head.appendChild(styleSheet);
 </script>
 
 </body>
