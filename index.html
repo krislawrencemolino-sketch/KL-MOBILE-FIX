@@ -5,284 +5,412 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>KL MOBILE FIX 🎄 Christmas Caroling 2026</title>
 <style>
-* { margin: 0; padding: 0; box-sizing: border-box; }
-body {
-  background: linear-gradient(135deg, #0b3d0b, #8b0000);
-  color: white;
-  text-align: center;
-  font-family: Arial, sans-serif;
-  padding: 40px 15px;
-  min-height: 100vh;
-  overflow-x: hidden;
-}
-.snow {
-  position: fixed;
-  top: 0; left: 0;
-  width: 100%; height: 100%;
-  pointer-events: none;
-  z-index: 0;
-}
-h1 { color: #ffd700; font-size: 44px; margin: 20px 0; text-shadow: 3px 3px 6px #000; position: relative; z-index: 10; }
-h2 { color: #fff; font-size: 30px; margin: 15px 0; position: relative; z-index: 10; }
-p { font-size: 19px; margin: 12px 0; line-height: 1.7; position: relative; z-index: 10; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: radial-gradient(circle at top, #123c24 0%, #091d14 48%, #2a070b 100%);
+    color: #fff8e7;
+    font-family: system-ui, -apple-system, Arial, sans-serif;
+    text-align: center;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
 
-#pasko-hub {
-  display: inline-flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 10px;
-  padding: 16px 22px;
-  margin: 18px auto;
-  border-radius: 16px;
-  background: rgba(13, 43, 30, 0.92);
-  border: 2px solid #ffd700;
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
-  position: relative;
-  z-index: 20;
-}
-.pasko-brand {
-  font-size: 18px;
-  font-weight: bold;
-  letter-spacing: 0.04em;
-  color: #ffd700;
-}
-.pasko-credit {
-  font-size: 13px;
-  color: #fff8e7;
-}
-.pasko-controls {
-  display: inline-flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  align-items: center;
-  gap: 12px;
-}
-#tugtog-btn {
-  background: #ffd700;
-  color: #8b0000;
-  padding: 12px 28px;
-  border: none;
-  border-radius: 50px;
-  font-size: 18px;
-  font-weight: bold;
-  cursor: pointer;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
-}
-#lakas-ng-tunog {
-  width: 130px;
-  accent-color: #ffd700;
-  cursor: pointer;
-}
+  /* RGB Stage Lights */
+  .rgb-lights {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+  }
+  .beam {
+    position: absolute;
+    top: -15%;
+    width: 42vw;
+    height: 120vh;
+    opacity: 0.14;
+    filter: blur(28px);
+    transform-origin: top center;
+  }
+  .beam-1 {
+    left: 5%;
+    background: linear-gradient(to bottom, #ff2a5f, transparent 70%);
+    animation: sweep 7s ease-in-out infinite alternate;
+  }
+  .beam-2 {
+    left: 30%;
+    background: linear-gradient(to bottom, #ffd700, transparent 70%);
+    animation: sweep 9s ease-in-out infinite alternate-reverse;
+  }
+  .beam-3 {
+    right: 5%;
+    background: linear-gradient(to bottom, #00e676, transparent 70%);
+    animation: sweep 8s ease-in-out infinite alternate;
+  }
+  @keyframes sweep {
+    from { transform: rotate(-22deg); }
+    to { transform: rotate(22deg); }
+  }
 
-.btn {
-  display: inline-block;
-  background: #ffd700;
-  color: #8b0000;
-  padding: 16px 34px;
-  border: none;
-  border-radius: 50px;
-  font-size: 21px;
-  font-weight: bold;
-  margin: 10px;
-  cursor: pointer;
-  position: relative;
-  z-index: 20;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
-}
-.amount-btn {
-  background: #fff;
-  color: #8b0000;
-  padding: 12px 22px;
-  font-size: 18px;
-  margin: 8px;
-}
-.amount-btn.active {
-  background: #ffd700;
-  color: #8b0000;
-}
-.countdown {
-  background: rgba(0, 0, 0, 0.35);
-  padding: 28px;
-  border-radius: 20px;
-  margin: 35px auto;
-  max-width: 520px;
-  position: relative;
-  z-index: 10;
-}
-.time { display: inline-block; margin: 10px 6px 10px 12px; font-size: 34px; font-weight: bold; color: #ffd700; }
-.section { margin: 45px 0; position: relative; z-index: 10; }
-.namamasko { font-size: 28px; color: #ffd700; font-weight: bold; margin: 20px 0; }
-.qr-code {
-  width: 240px; height: 240px;
-  background: white;
-  padding: 12px;
-  border-radius: 15px;
-  margin: 20px auto;
-  display: block;
-  position: relative;
-  z-index: 10;
-}
-.gcash-name { font-size: 22px; color: #ffd700; font-weight: bold; }
+  /* Snow & Flying Santa */
+  .snow {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+  }
+  .santa-fly {
+    position: fixed;
+    top: 72px;
+    left: -220px;
+    font-size: 28px;
+    white-space: nowrap;
+    pointer-events: none;
+    z-index: 2;
+    filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.5));
+    animation: flySanta 18s linear infinite;
+  }
+  @keyframes flySanta {
+    0% { transform: translateX(0) translateY(0); }
+    25% { transform: translateX(35vw) translateY(-14px); }
+    50% { transform: translateX(70vw) translateY(10px); }
+    75% { transform: translateX(105vw) translateY(-10px); }
+    100% { transform: translateX(calc(100vw + 320px)) translateY(0); }
+  }
+
+  /* Intro Overlay */
+  #intro-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    background: radial-gradient(circle at center, #14452f 0%, #07170f 75%);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 24px;
+    gap: 12px;
+  }
+  #intro-overlay.hidden { display: none; }
+  .intro-badge {
+    font-size: 13px;
+    letter-spacing: 0.14em;
+    color: #ffd700;
+    font-weight: 700;
+    text-transform: uppercase;
+  }
+  .intro-title {
+    font-size: clamp(32px, 6vw, 54px);
+    color: #ffd700;
+    text-shadow: 0 4px 16px rgba(0, 0, 0, 0.5);
+  }
+  .intro-sub {
+    font-size: 18px;
+    color: #fff8e7;
+    max-width: 480px;
+  }
+  .intro-dev {
+    font-size: 14px;
+    color: #e6dfd0;
+  }
+
+  /* Navigation */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(7, 23, 15, 0.9);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid rgba(255, 215, 0, 0.35);
+    padding: 12px 16px;
+  }
+  .nav-top {
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    color: #ffd700;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+  .nav-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 14px;
+  }
+  .nav-links a {
+    color: #fff8e7;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+  }
+  .nav-links a:hover { color: #ffd700; }
+
+  /* Sections & Cards */
+  main {
+    position: relative;
+    z-index: 10;
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 28px 16px 60px;
+  }
+  section.block {
+    margin: 48px 0;
+  }
+  h1 {
+    color: #ffd700;
+    font-size: clamp(34px, 6vw, 52px);
+    margin: 10px 0;
+    text-shadow: 0 3px 12px rgba(0, 0, 0, 0.55);
+  }
+  h2 {
+    color: #ffd700;
+    font-size: clamp(24px, 4vw, 34px);
+    margin-bottom: 10px;
+  }
+  h3 {
+    color: #fff8e7;
+    font-size: 20px;
+    margin-bottom: 6px;
+  }
+  .lead {
+    color: #f2ead8;
+[12/24/2026 2:25 AM] kris: font-size: 16px;
+    line-height: 1.65;
+    max-width: 660px;
+    margin: 8px auto 18px;
+  }
+  .btn {
+    display: inline-block;
+    background: #ffd700;
+    color: #7b0d14;
+    padding: 13px 26px;
+    border: none;
+    border-radius: 999px;
+    font-size: 15px;
+    font-weight: 800;
+    margin: 6px;
+    cursor: pointer;
+    text-decoration: none;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
+  }
+  .btn-secondary {
+    background: #b71c1c;
+    color: #fff8e7;
+    border: 1px solid #ffd700;
+  }
+
+  /* Countdown Grid */
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    gap: 18px;
+    margin-top: 18px;
+  }
+  .card {
+    background: rgba(0, 0, 0, 0.42);
+    border: 1px solid rgba(255, 215, 0, 0.35);
+    border-radius: 18px;
+    padding: 22px 18px;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.3);
+  }
+  .timer-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin: 16px 0 10px;
+  }
+  .unit {
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 12px;
+    padding: 10px 4px;
+  }
+  .unit strong {
+    display: block;
+    font-size: 26px;
+    color: #ffd700;
+  }
+  .unit span {
+    font-size: 11px;
+    letter-spacing: 0.05em;
+    color: #e6dfd0;
+  }
+  .sync-note {
+    margin-top: 12px;
+    font-size: 13px;
+    color: #ffd700;
+  }
+
+  /* Music Player (#pasko-hub) */
+  #pasko-hub {
+    max-width: 520px;
+    margin: 18px auto 0;
+    padding: 22px;
+    border-radius: 18px;
+    background: linear-gradient(135deg, #14452f, #0d2b1e);
+    border: 2px solid #ffd700;
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.4);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
+  .pasko-brand {
+    font-size: 18px;
+    font-weight: 800;
+    color: #ffd700;
+    letter-spacing: 0.04em;
+  }
+  .pasko-credit {
+    font-size: 13px;
+    color: #e6dfd0;
+  }
+  .pasko-controls {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    margin-top: 4px;
+  }
+  #tugtog-btn {
+    padding: 10px 24px;
+    border: none;
+    border-radius: 999px;
+    background: #c62828;
+    color: #fff8e7;
+    font-weight: 800;
+    font-size: 15px;
+    cursor: pointer;
+  }
+  #lakas-ng-tunog {
+    width: 140px;
+    accent-color: #ffd700;
+    cursor: pointer;
+  }
+  #vol-label, #player-status {
+    font-size: 13px;
+    color: #f2ead8;
+  }
+
+  /* Features Grid */
+  .grid-4 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+    margin-top: 18px;
+  }
+  .feature-icon {
+    font-size: 30px;
+    margin-bottom: 8px;
+  }
+
+  /* Donations */
+  .qr-code {
+    width: 230px;
+    height: 230px;
+    object-fit: contain;
+    background: #fff;
+    padding: 10px;
+    border-radius: 16px;
+    margin: 14px auto;
+    display: block;
+  }
+  .tiers {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+    gap: 10px;
+    margin: 18px 0;
+  }
+  .tier-btn {
+    background: rgba(255, 255, 255, 0.1);
+    color: #fff8e7;
+    border: 1px solid rgba(255, 215, 0, 0.45);
+    border-radius: 14px;
+    padding: 12px 8px;
+    cursor: pointer;
+  }
+  .tier-btn.active, .tier-btn:hover {
+    background: #ffd700;
+    color: #7b0d14;
+  }
+  .tier-btn strong {
+    display: block;
+    font-size: 18px;
+    margin-bottom: 2px;
+  }
+  .tier-btn span {
+    font-size: 12px;
+  }
+  .steps {
+    text-align: left;
+    max-width: 520px;
+    margin: 16px auto 0;
+    padding-left: 20px;
+    font-size: 14px;
+    line-height: 1.7;
+    color: #f2ead8;
+  }
+
+  footer {
+    border-top: 1px solid rgba(255, 215, 0, 0.3);
+    padding-top: 24px;
+    margin-top: 40px;
+    font-size: 14px;
+    color: #e6dfd0;
+    line-height: 1.8;
+  }
 </style>
 </head>
 <body>
 
+<div class="rgb-lights">
+  <div class="beam beam-1"></div>
+  <div class="beam beam-2"></div>
+  <div class="beam beam-3"></div>
+</div>
 <div class="snow" id="snow"></div>
+<div class="santa-fly">🎅🛷🦌🦌</div>
 
-<h1>🎄 Merry Christmas! 🎄</h1>
-<h2>KL MOBILE FIX</h2>
-<p class="namamasko">🎶 Namamasko Po! ✨</p>
-<p>Welcome to our Christmas Caroling 2026!</p>
-<p>Let the magic of Christmas begin! 🎅</p>
+<div id="intro-overlay">
+  <div class="intro-badge">KL MOBILE FIX • Christmas Caroling 2026</div>
+[12/24/2026 2:25 AM] kris: <h1 class="intro-title">🎄 Merry Christmas!</h1>
+  <p class="intro-sub">Welcome to Christmas Caroling 2026. Let the magic of Christmas begin!</p>
+  <p class="intro-dev">develop by kris laurence molino</p>
+  <button id="enter-btn" class="btn" type="button">🎅 ENTER CHRISTMAS</button>
+</div>
 
-<section id="pasko-hub">
-  <span class="pasko-brand">KL MOBILE FIX</span>
-  <span class="pasko-credit">develop by kris laurence molino</span>
-  <div class="pasko-controls">
-    <button id="tugtog-btn" type="button">Play</button>
-    <input
-      id="lakas-ng-tunog"
-      type="range"
-      min="0"
-      max="1"
-      step="0.1"
-      value="0.5"
-      aria-label="Volume"
-    >
+<nav>
+  <div class="nav-top">KL MOBILE FIX • CHRISTMAS CAROLING 2026 HOLIDAY CELEBRATION</div>
+  <div class="nav-links">
+    <a href="#home">HOME</a>
+    <a href="#countdown">COUNTDOWN</a>
+    <a href="#music">MUSIC</a>
+    <a href="#features">FEATURES</a>
+    <a href="#donate">DONATE</a>
+    <a href="#greetings">GREETINGS</a>
   </div>
-</section>
-<audio id="himig-file" src="carol.mp3?v=2" preload="metadata" loop></audio>
+</nav>
 
-<div class="countdown">
-  <h3>🎅 Holiday Countdown</h3>
-  <p>The magic of Christmas is coming!</p>
-  <div>
-    <span class="time" id="days">00</span>DAYS
-    <span class="time" id="hours">00</span>HOURS
-    <span class="time" id="mins">00</span>MINS
-    <span class="time" id="secs">00</span>SECS
-  </div>
-</div>
+<main>
+  <section id="home" class="block">
+    <div style="font-size: 42px;">🎄</div>
+    <h1>Merry Christmas!</h1>
+    <p class="intro-badge">KL MOBILE FIX • CHRISTMAS CAROLING 2026</p>
+    <p class="lead">Let the music fill the air and celebrate the magic, joy, and spirit of Christmas! Enjoy our Christmas Caroling Mix and share the happiness with everyone.</p>
+    <button id="hero-play-btn" class="btn" type="button">▶ PLAY CHRISTMAS MUSIC</button>
+    <a href="#donate" class="btn btn-secondary">❤ SEND A CHRISTMAS GIFT</a>
+  </section>
 
-<div class="section">
-  <h2>🎶 Christmas Caroling Mix</h2>
-  <p>All Christmas Songs in One! 🎵</p>
-  <p>Click the button and enjoy! 🔊</p>
-[12/24/2026 2:17 AM] kris: </div>
-
-<div class="section">
-  <h2>🙏 Send Your Love &amp; Blessings</h2>
-  <p>Namamasko po! Kung kayo po ay masaya sa aming caroling, pwede po kayong magpadala ng kahit anong halaga! 🥰</p>
-
-  <button class="btn amount-btn" type="button">₱20</button>
-  <button class="btn amount-btn" type="button">₱50</button>
-  <button class="btn amount-btn" type="button">₱100</button>
-  <button class="btn amount-btn" type="button">₱200</button>
-  <button class="btn amount-btn" type="button">₱500</button>
-  <p id="selected-amount"></p>
-
-  <img src="gcash.png" class="qr-code" alt="GCash QR">
-  <p class="gcash-name">GCash: KRIS LAURENCE</p>
-  <p>Scan the QR code po! Salamat po! ❤️</p>
-</div>
-
-<div class="section">
-  <h2>🎁 Christmas Greetings</h2>
-  <p>May your Christmas be filled with love, happiness, laughter, and wonderful memories! 🥰</p>
-  <p>May the coming year bring you success, peace, and countless blessings! 🙏</p>
-  <h2>🎅 Merry Christmas! 🎄</h2>
-  <h2>🎉 AND HAPPY NEW YEAR 2027! 🎆</h2>
-  <p>🛠️ KL MOBILE FIX</p>
-  <p>Your Trusted Cellphone Technician</p>
-  <p>develop by kris laurence molino</p>
-  <p>❤️ From our family to yours</p>
-  <p>🙏 Salamat po sa lahat ng pagmamahal at suporta!</p>
-</div>
-
-<script>
-  const awit = document.getElementById("himig-file");
-  const vol = document.getElementById("lakas-ng-tunog");
-  const btn = document.getElementById("tugtog-btn");
-
-  if (awit && vol && btn) {
-    awit.volume = Number(vol.value);
-
-    vol.addEventListener("input", () => {
-      awit.volume = Number(vol.value);
-    });
-
-    btn.addEventListener("click", async () => {
-      if (awit.paused) {
-        try {
-          await awit.play();
-        } catch (err) {
-          alert("Audio error: " + err.name + " - " + err.message);
-        }
-      } else {
-        awit.pause();
-      }
-    });
-
-    awit.addEventListener("play", () => {
-      btn.textContent = "Pause";
-    });
-
-    awit.addEventListener("pause", () => {
-      btn.textContent = "Play";
-    });
-  }
-
-  const amountButtons = document.querySelectorAll(".amount-btn");
-  const selectedAmount = document.getElementById("selected-amount");
-  amountButtons.forEach((button) => {
-    button.addEventListener("click", () => {
-      amountButtons.forEach((b) => b.classList.remove("active"));
-      button.classList.add("active");
-      if (selectedAmount) {
-        selectedAmount.textContent = Napiling halaga: ${button.textContent} — i-scan ang GCash QR sa ibaba.;
-      }
-    });
-  });
-
-  const christmas = new Date("2026-12-25T00:00:00+08:00").getTime();
-  function updateCountdown() {
-    const now = Date.now();
-    const diff = Math.max(0, christmas - now);
-    const d = Math.floor(diff / (1000 * 60 * 60 * 24));
-    const h = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-    const m = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
-    const s = Math.floor((diff % (1000 * 60)) / 1000);
-    document.getElementById("days").textContent = String(d).padStart(2, "0");
-    document.getElementById("hours").textContent = String(h).padStart(2, "0");
-    document.getElementById("mins").textContent = String(m).padStart(2, "0");
-    document.getElementById("secs").textContent = String(s).padStart(2, "0");
-  }
-  updateCountdown();
-  setInterval(updateCountdown, 1000);
-
-  const styleSheet = document.createElement("style");
-  styleSheet.textContent = `
-  @keyframes fall {
-    to { transform: translateY(105vh); }
-  }`;
-  document.head.appendChild(styleSheet);
-
-  const snowContainer = document.getElementById("snow");
-  if (snowContainer) {
-    for (let i = 0; i < 50; i++) {
-      const snow = document.createElement("div");
-      snow.textContent = "❄";
-      snow.style.position = "absolute";
-      snow.style.color = "white";
-      snow.style.left = Math.random() * 100 + "%";
-      snow.style.top = "-20px";
-      snow.style.fontSize = Math.random() * 15 + 10 + "px";
-      snow.style.opacity = Math.random();
-      snow.style.animation = fall ${Math.random() * 5 + 3}s linear infinite;
-      snowContainer.appendChild(snow);
-    }
-  }
-</script>
-
-</body>
-</html>
+  <section id="countdown" class="block">
+    <h2>Holiday Countdown</h2>
+    <p class="lead">The magic of Christmas and New Year is coming!</p>
+    <div class="grid-2">
+      <div class="card">
+        <h3>🎄 Christmas Eve</h3>
+        <p style="font-size: 13px; color: #ffd700;">December 24, 2026</p>
+        <div class="timer-row">
+          <div class="unit"><strong id="xmas-d">00</strong><span>DAYS</span></div>
+          <div class="unit"><strong id="xmas-h">00</strong><span>HOURS</span></div>
+          <div class="unit"><strong id="xmas-m">00</strong><span>MINUTES</span></div>
