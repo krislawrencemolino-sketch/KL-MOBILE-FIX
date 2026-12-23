@@ -1,4 +1,4 @@
- <!DOCTYPE html>
+[12/24/2026 2:17 AM] kris: <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -151,7 +151,7 @@ p { font-size: 19px; margin: 12px 0; line-height: 1.7; position: relative; z-ind
     >
   </div>
 </section>
-<audio id="himig-file" src="carol.mp3" preload="metadata" loop></audio>
+<audio id="himig-file" src="carol.mp3?v=2" preload="metadata" loop></audio>
 
 <div class="countdown">
   <h3>🎅 Holiday Countdown</h3>
@@ -168,8 +168,9 @@ p { font-size: 19px; margin: 12px 0; line-height: 1.7; position: relative; z-ind
   <h2>🎶 Christmas Caroling Mix</h2>
   <p>All Christmas Songs in One! 🎵</p>
   <p>Click the button and enjoy! 🔊</p>
-</div>
-[12/24/2026 2:03 AM] kris: <div class="section">
+[12/24/2026 2:17 AM] kris: </div>
+
+<div class="section">
   <h2>🙏 Send Your Love &amp; Blessings</h2>
   <p>Namamasko po! Kung kayo po ay masaya sa aming caroling, pwede po kayong magpadala ng kahit anong halaga! 🥰</p>
 
@@ -199,82 +200,88 @@ p { font-size: 19px; margin: 12px 0; line-height: 1.7; position: relative; z-ind
 </div>
 
 <script>
-const awit = document.getElementById("himig-file");
-const vol = document.getElementById("lakas-ng-tunog");
-const btn = document.getElementById("tugtog-btn");
+  const awit = document.getElementById("himig-file");
+  const vol = document.getElementById("lakas-ng-tunog");
+  const btn = document.getElementById("tugtog-btn");
 
-awit.volume = Number(vol.value);
+  if (awit && vol && btn) {
+    awit.volume = Number(vol.value);
 
-vol.addEventListener("input", () => {
-  awit.volume = Number(vol.value);
-});
+    vol.addEventListener("input", () => {
+      awit.volume = Number(vol.value);
+    });
 
-btn.addEventListener("click", async () => {
-  if (awit.paused) {
-    try {
-      await awit.play();
-    } catch (err) {
-      alert("Hindi ma-play ang carol.mp3. Siguraduhing nasa parehong folder ito at pindutin ulit.");
-    }
-  } else {
-    awit.pause();
+    btn.addEventListener("click", async () => {
+      if (awit.paused) {
+        try {
+          await awit.play();
+        } catch (err) {
+          alert("Audio error: " + err.name + " - " + err.message);
+        }
+      } else {
+        awit.pause();
+      }
+    });
+
+    awit.addEventListener("play", () => {
+      btn.textContent = "Pause";
+    });
+
+    awit.addEventListener("pause", () => {
+      btn.textContent = "Play";
+    });
   }
-});
 
-awit.addEventListener("play", () => {
-  btn.textContent = "Pause";
-});
-
-awit.addEventListener("pause", () => {
-  btn.textContent = "Play";
-});
-
-const amountButtons = document.querySelectorAll(".amount-btn");
-const selectedAmount = document.getElementById("selected-amount");
-amountButtons.forEach((button) => {
-  button.addEventListener("click", () => {
-    amountButtons.forEach((b) => b.classList.remove("active"));
-    button.classList.add("active");
-    selectedAmount.textContent = Napiling halaga: ${button.textContent} — i-scan ang GCash QR sa ibaba.;
+  const amountButtons = document.querySelectorAll(".amount-btn");
+  const selectedAmount = document.getElementById("selected-amount");
+  amountButtons.forEach((button) => {
+    button.addEventListener("click", () => {
+      amountButtons.forEach((b) => b.classList.remove("active"));
+      button.classList.add("active");
+      if (selectedAmount) {
+        selectedAmount.textContent = Napiling halaga: ${button.textContent} — i-scan ang GCash QR sa ibaba.;
+      }
+    });
   });
-});
 
-const christmas = new Date("Dec 25, 2026 00:00:00").getTime();
-function updateCountdown() {
-  const now = Date.now();
-  const diff = Math.max(0, christmas - now);
-  const d = Math.floor(diff / (1000 * 60 * 60 * 24));
-  const h = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-  const m = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
-  const s = Math.floor((diff % (1000 * 60)) / 1000);
-  document.getElementById("days").innerText = String(d).padStart(2, "0");
-  document.getElementById("hours").innerText = String(h).padStart(2, "0");
-  document.getElementById("mins").innerText = String(m).padStart(2, "0");
-  document.getElementById("secs").innerText = String(s).padStart(2, "0");
-}
-updateCountdown();
-setInterval(updateCountdown, 1000);
+  const christmas = new Date("2026-12-25T00:00:00+08:00").getTime();
+  function updateCountdown() {
+    const now = Date.now();
+    const diff = Math.max(0, christmas - now);
+    const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+    const h = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+    const m = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+    const s = Math.floor((diff % (1000 * 60)) / 1000);
+    document.getElementById("days").textContent = String(d).padStart(2, "0");
+    document.getElementById("hours").textContent = String(h).padStart(2, "0");
+    document.getElementById("mins").textContent = String(m).padStart(2, "0");
+    document.getElementById("secs").textContent = String(s).padStart(2, "0");
+  }
+  updateCountdown();
+  setInterval(updateCountdown, 1000);
 
-const styleSheet = document.createElement("style");
-styleSheet.innerText = `
-@keyframes fall {
-  to { transform: translateY(105vh); }
-}`;
-document.head.appendChild(styleSheet);
+  const styleSheet = document.createElement("style");
+  styleSheet.textContent = `
+  @keyframes fall {
+    to { transform: translateY(105vh); }
+  }`;
+  document.head.appendChild(styleSheet);
 
-const snowContainer = document.getElementById("snow");
-for (let i = 0; i < 50; i++) {
-  const snow = document.createElement("div");
-  snow.innerHTML = "❄";
-  snow.style.position = "absolute";
-  snow.style.color = "white";
-  snow.style.left = Math.random() * 100 + "%";
-  snow.style.top = "-20px";
-  snow.style.fontSize = Math.random() * 15 + 10 + "px";
-  snow.style.opacity = Math.random();
-  snow.style.animation = fall ${Math.random() * 5 + 3}s linear infinite;
-  snowContainer.appendChild(snow);
-}
+  const snowContainer = document.getElementById("snow");
+  if (snowContainer) {
+    for (let i = 0; i < 50; i++) {
+      const snow = document.createElement("div");
+      snow.textContent = "❄";
+      snow.style.position = "absolute";
+      snow.style.color = "white";
+      snow.style.left = Math.random() * 100 + "%";
+      snow.style.top = "-20px";
+      snow.style.fontSize = Math.random() * 15 + 10 + "px";
+      snow.style.opacity = Math.random();
+      snow.style.animation = fall ${Math.random() * 5 + 3}s linear infinite;
+      snowContainer.appendChild(snow);
+    }
+  }
 </script>
 
 </body>
