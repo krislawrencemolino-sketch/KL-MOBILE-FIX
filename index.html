@@ -1,416 +1,179 @@
-<!DOCTYPE html>
+[12/24/2026 2:37 AM] kris: <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>KL MOBILE FIX 🎄 Christmas Caroling 2026</title>
+<title>KL MOBILE FIX - Christmas Caroling 2026</title>
 <style>
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
-  body {
-    background: radial-gradient(circle at top, #123c24 0%, #091d14 48%, #2a070b 100%);
-    color: #fff8e7;
-    font-family: system-ui, -apple-system, Arial, sans-serif;
-    text-align: center;
-    min-height: 100vh;
-    overflow-x: hidden;
-  }
-
-  /* RGB Stage Lights */
-  .rgb-lights {
-    position: fixed;
-    inset: 0;
-    pointer-events: none;
-    z-index: 0;
-    overflow: hidden;
-  }
-  .beam {
-    position: absolute;
-    top: -15%;
-    width: 42vw;
-    height: 120vh;
-    opacity: 0.14;
-    filter: blur(28px);
-    transform-origin: top center;
-  }
-  .beam-1 {
-    left: 5%;
-    background: linear-gradient(to bottom, #ff2a5f, transparent 70%);
-    animation: sweep 7s ease-in-out infinite alternate;
-  }
-  .beam-2 {
-    left: 30%;
-    background: linear-gradient(to bottom, #ffd700, transparent 70%);
-    animation: sweep 9s ease-in-out infinite alternate-reverse;
-  }
-  .beam-3 {
-    right: 5%;
-    background: linear-gradient(to bottom, #00e676, transparent 70%);
-    animation: sweep 8s ease-in-out infinite alternate;
-  }
-  @keyframes sweep {
-    from { transform: rotate(-22deg); }
-    to { transform: rotate(22deg); }
-  }
-
-  /* Snow & Flying Santa */
-  .snow {
-    position: fixed;
-    inset: 0;
-    pointer-events: none;
-    z-index: 1;
-  }
-  .santa-fly {
-    position: fixed;
-    top: 72px;
-    left: -220px;
-    font-size: 28px;
-    white-space: nowrap;
-    pointer-events: none;
-    z-index: 2;
-    filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.5));
-    animation: flySanta 18s linear infinite;
-  }
-  @keyframes flySanta {
-    0% { transform: translateX(0) translateY(0); }
-    25% { transform: translateX(35vw) translateY(-14px); }
-    50% { transform: translateX(70vw) translateY(10px); }
-    75% { transform: translateX(105vw) translateY(-10px); }
-    100% { transform: translateX(calc(100vw + 320px)) translateY(0); }
-  }
-
-  /* Intro Overlay */
-  #intro-overlay {
-    position: fixed;
-    inset: 0;
-    z-index: 1000;
-    background: radial-gradient(circle at center, #14452f 0%, #07170f 75%);
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    padding: 24px;
-    gap: 12px;
-  }
-  #intro-overlay.hidden { display: none; }
-  .intro-badge {
-    font-size: 13px;
-    letter-spacing: 0.14em;
-    color: #ffd700;
-    font-weight: 700;
-    text-transform: uppercase;
-  }
-  .intro-title {
-    font-size: clamp(32px, 6vw, 54px);
-    color: #ffd700;
-    text-shadow: 0 4px 16px rgba(0, 0, 0, 0.5);
-  }
-  .intro-sub {
-    font-size: 18px;
-    color: #fff8e7;
-    max-width: 480px;
-  }
-  .intro-dev {
-    font-size: 14px;
-    color: #e6dfd0;
-  }
-
-  /* Navigation */
-  nav {
-    position: sticky;
-    top: 0;
-    z-index: 50;
-    background: rgba(7, 23, 15, 0.9);
-    backdrop-filter: blur(8px);
-    border-bottom: 1px solid rgba(255, 215, 0, 0.35);
-    padding: 12px 16px;
-  }
-  .nav-top {
-    font-size: 12px;
-    letter-spacing: 0.1em;
-    color: #ffd700;
-    font-weight: 700;
-    margin-bottom: 8px;
-  }
-  .nav-links {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 14px;
-  }
-  .nav-links a {
-    color: #fff8e7;
-    text-decoration: none;
-    font-size: 13px;
-    font-weight: 700;
-    letter-spacing: 0.05em;
-  }
-  .nav-links a:hover { color: #ffd700; }
-
-  /* Sections & Cards */
-  main {
-    position: relative;
-    z-index: 10;
-    max-width: 980px;
-    margin: 0 auto;
-    padding: 28px 16px 60px;
-  }
-  section.block {
-    margin: 48px 0;
-  }
-  h1 {
-    color: #ffd700;
-    font-size: clamp(34px, 6vw, 52px);
-    margin: 10px 0;
-    text-shadow: 0 3px 12px rgba(0, 0, 0, 0.55);
-  }
-  h2 {
-    color: #ffd700;
-    font-size: clamp(24px, 4vw, 34px);
-    margin-bottom: 10px;
-  }
-  h3 {
-    color: #fff8e7;
-    font-size: 20px;
-    margin-bottom: 6px;
-  }
-  .lead {
-    color: #f2ead8;
-[12/24/2026 2:25 AM] kris: font-size: 16px;
-    line-height: 1.65;
-    max-width: 660px;
-    margin: 8px auto 18px;
-  }
-  .btn {
-    display: inline-block;
-    background: #ffd700;
-    color: #7b0d14;
-    padding: 13px 26px;
-    border: none;
-    border-radius: 999px;
-    font-size: 15px;
-    font-weight: 800;
-    margin: 6px;
-    cursor: pointer;
-    text-decoration: none;
-    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
-  }
-  .btn-secondary {
-    background: #b71c1c;
-    color: #fff8e7;
-    border: 1px solid #ffd700;
-  }
-
-  /* Countdown Grid */
-  .grid-2 {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-    gap: 18px;
-    margin-top: 18px;
-  }
-  .card {
-    background: rgba(0, 0, 0, 0.42);
-    border: 1px solid rgba(255, 215, 0, 0.35);
-    border-radius: 18px;
-    padding: 22px 18px;
-    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.3);
-  }
-  .timer-row {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 8px;
-    margin: 16px 0 10px;
-  }
-  .unit {
-    background: rgba(255, 255, 255, 0.08);
-    border-radius: 12px;
-    padding: 10px 4px;
-  }
-  .unit strong {
-    display: block;
-    font-size: 26px;
-    color: #ffd700;
-  }
-  .unit span {
-    font-size: 11px;
-    letter-spacing: 0.05em;
-    color: #e6dfd0;
-  }
-  .sync-note {
-    margin-top: 12px;
-    font-size: 13px;
-    color: #ffd700;
-  }
-
-  /* Music Player (#pasko-hub) */
-  #pasko-hub {
-    max-width: 520px;
-    margin: 18px auto 0;
-    padding: 22px;
-    border-radius: 18px;
-    background: linear-gradient(135deg, #14452f, #0d2b1e);
-    border: 2px solid #ffd700;
-    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.4);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 10px;
-  }
-  .pasko-brand {
-    font-size: 18px;
-    font-weight: 800;
-    color: #ffd700;
-    letter-spacing: 0.04em;
-  }
-  .pasko-credit {
-    font-size: 13px;
-    color: #e6dfd0;
-  }
-  .pasko-controls {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    align-items: center;
-    gap: 12px;
-    margin-top: 4px;
-  }
-  #tugtog-btn {
-    padding: 10px 24px;
-    border: none;
-    border-radius: 999px;
-    background: #c62828;
-    color: #fff8e7;
-    font-weight: 800;
-    font-size: 15px;
-    cursor: pointer;
-  }
-  #lakas-ng-tunog {
-    width: 140px;
-    accent-color: #ffd700;
-    cursor: pointer;
-  }
-  #vol-label, #player-status {
-    font-size: 13px;
-    color: #f2ead8;
-  }
-
-  /* Features Grid */
-  .grid-4 {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-    gap: 16px;
-    margin-top: 18px;
-  }
-  .feature-icon {
-    font-size: 30px;
-    margin-bottom: 8px;
-  }
-
-  /* Donations */
-  .qr-code {
-    width: 230px;
-    height: 230px;
-    object-fit: contain;
-    background: #fff;
-    padding: 10px;
-    border-radius: 16px;
-    margin: 14px auto;
-    display: block;
-  }
-  .tiers {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
-    gap: 10px;
-    margin: 18px 0;
-  }
-  .tier-btn {
-    background: rgba(255, 255, 255, 0.1);
-    color: #fff8e7;
-    border: 1px solid rgba(255, 215, 0, 0.45);
-    border-radius: 14px;
-    padding: 12px 8px;
-    cursor: pointer;
-  }
-  .tier-btn.active, .tier-btn:hover {
-    background: #ffd700;
-    color: #7b0d14;
-  }
-  .tier-btn strong {
-    display: block;
-    font-size: 18px;
-    margin-bottom: 2px;
-  }
-  .tier-btn span {
-    font-size: 12px;
-  }
-  .steps {
-    text-align: left;
-    max-width: 520px;
-    margin: 16px auto 0;
-    padding-left: 20px;
-    font-size: 14px;
-    line-height: 1.7;
-    color: #f2ead8;
-  }
-
-  footer {
-    border-top: 1px solid rgba(255, 215, 0, 0.3);
-    padding-top: 24px;
-    margin-top: 40px;
-    font-size: 14px;
-    color: #e6dfd0;
-    line-height: 1.8;
-  }
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:radial-gradient(circle at top,#123c24 0%,#091d14 48%,#2a070b 100%);color:#fff8e7;font-family:system-ui,Arial,sans-serif;text-align:center;min-height:100vh;overflow-x:hidden}
+.rgb{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.beam{position:absolute;top:-15%;width:40vw;height:120vh;opacity:.14;filter:blur(28px);transform-origin:top center}
+.b1{left:5%;background:linear-gradient(to bottom,#ff2a5f,transparent 70%);animation:sweep 7s ease-in-out infinite alternate}
+.b2{left:30%;background:linear-gradient(to bottom,#ffd700,transparent 70%);animation:sweep 9s ease-in-out infinite alternate-reverse}
+.b3{right:5%;background:linear-gradient(to bottom,#00e676,transparent 70%);animation:sweep 8s ease-in-out infinite alternate}
+@keyframes sweep{from{transform:rotate(-22deg)}to{transform:rotate(22deg)}}
+.snow{position:fixed;inset:0;pointer-events:none;z-index:1}
+.santa{position:fixed;top:72px;left:-220px;font-size:28px;white-space:nowrap;pointer-events:none;z-index:2;animation:fly 18s linear infinite}
+@keyframes fly{0%{transform:translateX(0)}50%{transform:translateX(65vw) translateY(-12px)}100%{transform:translateX(calc(100vw + 320px))}}
+@keyframes fall{to{transform:translateY(105vh)}}
+#intro{position:fixed;inset:0;z-index:1000;background:radial-gradient(circle,#14452f,#07170f 75%);display:flex;flex-direction:column;justify-content:center;align-items:center;gap:12px;padding:20px}
+#intro.hidden{display:none}
+nav{position:sticky;top:0;z-index:50;background:rgba(7,23,15,.92);border-bottom:1px solid rgba(255,215,0,.35);padding:10px 14px}
+nav a{color:#fff8e7;text-decoration:none;font-size:13px;font-weight:700;margin:0 8px}
+nav a:hover{color:#ffd700}
+main{position:relative;z-index:10;max-width:960px;margin:0 auto;padding:24px 16px 50px}
+section.blk{margin:42px 0}
+h1{color:#ffd700;font-size:clamp(32px,6vw,50px);margin:8px 0}
+h2{color:#ffd700;font-size:clamp(24px,4vw,32px);margin-bottom:8px}
+.gold{color:#ffd700;font-size:13px;font-weight:700;letter-spacing:.08em}
+.lead{color:#f2ead8;max-width:620px;margin:8px auto 16px;line-height:1.6}
+.btn{display:inline-block;background:#ffd700;color:#7b0d14;padding:12px 24px;border:none;border-radius:999px;font-size:15px;font-weight:800;margin:6px;cursor:pointer;text-decoration:none}
+.btn2{background:#b71c1c;color:#fff8e7;border:1px solid #ffd700}
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-top:16px}
+.g4{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin-top:16px}
+.card{background:rgba(0,0,0,.42);border:1px solid rgba(255,215,0,.35);border-radius:16px;padding:20px 16px}
+.trow{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0 8px}
+.unit{background:rgba(255,255,255,.08);border-radius:10px;padding:10px 4px}
+.unit strong{display:block;font-size:24px;color:#ffd700}
+.unit span{font-size:11px;color:#e6dfd0}
+#pasko-hub{max-width:480px;margin:16px auto 0;padding:20px;border-radius:16px;background:linear-gradient(135deg,#14452f,#0d2b1e);border:2px solid #ffd700;display:flex;flex-direction:column;align-items:center;gap:10px}
+#tugtog-btn{padding:10px 24px;border:none;border-radius:999px;background:#c62828;color:#fff8e7;font-weight:800;font-size:15px;cursor:pointer}
+#lakas-ng-tunog{width:140px;accent-color:#ffd700;cursor:pointer}
+.qr{width:220px;height:220px;object-fit:contain;background:#fff;padding:10px;border-radius:14px;margin:14px auto;display:block}
+.tiers{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:14px 0}
+.tier{background:rgba(255,255,255,.1);color:#fff8e7;border:1px solid rgba(255,215,0,.45);border-radius:12px;padding:10px 14px;cursor:pointer;font-weight:700}
+.tier.active,.tier:hover{background:#ffd700;color:#7b0d14}
+ol.
+[12/24/2026 2:37 AM] kris: steps{text-align:left;max-width:460px;margin:14px auto 0;padding-left:20px;font-size:14px;line-height:1.7}
+footer{border-top:1px solid rgba(255,215,0,.3);padding-top:20px;margin-top:36px;font-size:14px;line-height:1.8}
 </style>
 </head>
 <body>
-
-<div class="rgb-lights">
-  <div class="beam beam-1"></div>
-  <div class="beam beam-2"></div>
-  <div class="beam beam-3"></div>
-</div>
+<div class="rgb"><div class="beam b1"></div><div class="beam b2"></div><div class="beam b3"></div></div>
 <div class="snow" id="snow"></div>
-<div class="santa-fly">🎅🛷🦌🦌</div>
-
-<div id="intro-overlay">
-  <div class="intro-badge">KL MOBILE FIX • Christmas Caroling 2026</div>
-[12/24/2026 2:25 AM] kris: <h1 class="intro-title">🎄 Merry Christmas!</h1>
-  <p class="intro-sub">Welcome to Christmas Caroling 2026. Let the magic of Christmas begin!</p>
-  <p class="intro-dev">develop by kris laurence molino</p>
+<div class="santa">🎅🛷🦌🦌</div>
+<div id="intro">
+  <div class="gold">KL MOBILE FIX • CHRISTMAS CAROLING 2026</div>
+  <h1>🎄 Merry Christmas!</h1>
+  <p class="lead">Welcome to Christmas Caroling 2026. Let the magic of Christmas begin!</p>
+  <p>develop by kris laurence molino</p>
   <button id="enter-btn" class="btn" type="button">🎅 ENTER CHRISTMAS</button>
 </div>
-
 <nav>
-  <div class="nav-top">KL MOBILE FIX • CHRISTMAS CAROLING 2026 HOLIDAY CELEBRATION</div>
-  <div class="nav-links">
-    <a href="#home">HOME</a>
-    <a href="#countdown">COUNTDOWN</a>
-    <a href="#music">MUSIC</a>
-    <a href="#features">FEATURES</a>
-    <a href="#donate">DONATE</a>
-    <a href="#greetings">GREETINGS</a>
-  </div>
+  <div class="gold" style="margin-bottom:6px">KL MOBILE FIX • CHRISTMAS CAROLING 2026</div>
+  <a href="#home">HOME</a>
+  <a href="#countdown">COUNTDOWN</a>
+  <a href="#music">MUSIC</a>
+  <a href="#features">FEATURES</a>
+  <a href="#donate">DONATE</a>
+  <a href="#greetings">GREETINGS</a>
 </nav>
-
 <main>
-  <section id="home" class="block">
-    <div style="font-size: 42px;">🎄</div>
+  <section id="home" class="blk">
+    <div style="font-size:40px">🎄</div>
     <h1>Merry Christmas!</h1>
-    <p class="intro-badge">KL MOBILE FIX • CHRISTMAS CAROLING 2026</p>
-    <p class="lead">Let the music fill the air and celebrate the magic, joy, and spirit of Christmas! Enjoy our Christmas Caroling Mix and share the happiness with everyone.</p>
-    <button id="hero-play-btn" class="btn" type="button">▶ PLAY CHRISTMAS MUSIC</button>
-    <a href="#donate" class="btn btn-secondary">❤ SEND A CHRISTMAS GIFT</a>
+    <p class="gold">KL MOBILE FIX • CHRISTMAS CAROLING 2026</p>
+    <p class="lead">Let the music fill the air and celebrate the magic, joy, and spirit of Christmas!</p>
+    <button id="hero-play" class="btn" type="button">▶ PLAY CHRISTMAS MUSIC</button>
+    <a href="#donate" class="btn btn2">❤ SEND A CHRISTMAS GIFT</a>
   </section>
-
-  <section id="countdown" class="block">
+  <section id="countdown" class="blk">
     <h2>Holiday Countdown</h2>
-    <p class="lead">The magic of Christmas and New Year is coming!</p>
-    <div class="grid-2">
+    <div class="g2">
       <div class="card">
         <h3>🎄 Christmas Eve</h3>
-        <p style="font-size: 13px; color: #ffd700;">December 24, 2026</p>
-        <div class="timer-row">
+        <p class="gold">December 24, 2026</p>
+        <div class="trow">
           <div class="unit"><strong id="xmas-d">00</strong><span>DAYS</span></div>
           <div class="unit"><strong id="xmas-h">00</strong><span>HOURS</span></div>
-          <div class="unit"><strong id="xmas-m">00</strong><span>MINUTES</span></div>
+          <div class="unit"><strong id="xmas-m">00</strong><span>MINS</span></div>
+          <div class="unit"><strong id="xmas-s">00</strong><span>SECS</span></div>
+        </div>
+        <p>🎅 Merry Christmas Eve!</p>
+      </div>
+      <div class="card">
+        <h3>🎆 New Year's Eve</h3>
+        <p class="gold">December 31, 2026</p>
+        <div class="trow">
+          <div class="unit"><strong id="ny-d">00</strong><span>DAYS</span></div>
+          <div class="unit"><strong id="ny-h">00</strong><span>HOURS</span></div>
+          <div class="unit"><strong id="ny-m">00</strong><span>MINS</span></div>
+          <div class="unit"><strong id="ny-s">00</strong><span>SECS</span></div>
+        </div>
+        <p>🎉 Happy New Year 2027!</p>
+      </div>
+    </div>
+    <p id="ph-clock" class="gold" style="margin-top:12px">Philippine Time (UTC+8)</p>
+  </section>
+  <section id="music" class="blk">
+    <h2>Christmas Music Player</h2>
+    <section id="pasko-hub">
+      <strong class="gold" style="font-size:18px">KL MOBILE FIX</strong>
+      <small>develop by kris laurence molino</small>
+      <div>
+        <button id="tugtog-btn" type="button">Play</button>
+        <input id="lakas-ng-tunog" type="range" min="0" max="1" step="0.1" value="0.5" aria-label="Volume">
+        <span id="vol-label">0.5</span>
+      </div>
+      <small id="player-status">Ready to play carol.mp3</small>
+    </section>
+    <audio id="himig-file" src="carol.mp3" preload="metadata" loop></audio>
+  </section>
+  <section id="features" class="blk">
+    <h2>Christmas Celebration</h2>
+    <div class="g4">
+      <div class="card"><h3>🔔 Music</h3><p>All-in-one carol mix from carol.mp3.</p></div>
+      <div class="card"><h3>🎅 Santa Claus</h3><p>Flying Santa and reindeer across the sky.</p></div>
+      <div class="card"><h3>❄ Winter Magic</h3><p>Falling snow across the whole page.</p></div>
+      <div class="card"><h3>🌈 RGB Lights</h3><p>Sweeping stage lights in the background.</p></div>
+    </div>
+  </section>
+  <section id="donate" class="blk">
+    <h2>Christmas Donations</h2>
+    <p class="lead">Namamasko po! Any amount is sincerely appreciated.</p>
+    <img src="gcash.png" class="qr" alt="GCash QR">
+[12/24/2026 2:37 AM] kris: <p class="gold" style="font-size:18px">GCash: KRIS LAURENCE</p>
+    <div class="tiers">
+      <button class="tier" type="button" data-amt="₱20">₱20 Supporter</button>
+      <button class="tier" type="button" data-amt="₱50">₱50 Merry Giver</button>
+      <button class="tier" type="button" data-amt="₱100">₱100 Sponsor</button>
+      <button class="tier" type="button" data-amt="₱200">₱200 Helper</button>
+      <button class="tier" type="button" data-amt="₱500">₱500 Angel</button>
+      <button class="tier" type="button" data-amt="Any Amount">Any Amount</button>
+    </div>
+    <p id="selected-amount"></p>
+    <ol class="steps">
+      <li>Open GCash or your banking app.</li>
+      <li>Scan the QR code above.</li>
+      <li>Verify the recipient name (KRIS LAURENCE).</li>
+      <li>Enter your chosen amount and confirm.</li>
+    </ol>
+  </section>
+  <section id="greetings" class="blk">
+    <h2>Christmas Greetings</h2>
+    <p class="lead">May your Christmas be filled with love, happiness, laughter, and blessings!</p>
+    <h3>🎅 Merry Christmas &amp; Happy New Year 2027! 🎆</h3>
+  </section>
+  <footer>
+    <strong class="gold">KL MOBILE FIX</strong><br>
+    develop by kris laurence molino<br>
+    Salamat po sa lahat ng pagmamahal at suporta!
+  </footer>
+</main>
+<script>
+const awit=document.getElementById("himig-file"),vol=document.getElementById("lakas-ng-tunog"),vl=document.getElementById("vol-label"),btn=document.getElementById("tugtog-btn"),hp=document.getElementById("hero-play"),st=document.getElementById("player-status");
+awit.volume=Number(vol.value);
+async function t(f){if(awit.paused||f){try{await awit.play()}catch(e){st.textContent="Error: "+e.name+" - "+e.message}}else{awit.pause()}}
+document.getElementById("enter-btn").onclick=()=>{document.getElementById("intro").classList.add("hidden");t(true)};btn.onclick=()=>t(false);hp.onclick=()=>t(false);
+vol.oninput=()=>{awit.volume=Number(vol.value);vl.textContent=vol.value};
+awit.onplay=()=>{btn.textContent="Pause";hp.textContent="⏸️ PAUSE CHRISTMAS MUSIC";st.textContent="Playing: carol.mp3"};
+awit.onpause=()=>{btn.textContent="Play";hp.textContent="▶️ PLAY CHRISTMAS MUSIC";st.textContent="Paused"};
+document.querySelectorAll(".tier").forEach(b=>b.onclick=()=>{document.querySelectorAll(".tier").forEach(x=>x.classList.remove("active"));b.classList.add("active");document.getElementById("selected-amount").textContent="Selected: "+b.dataset.amt+" — scan the GCash QR above."});
+const xm=new Date("2026-12-25T00:00:00+08:00").getTime(),ny=new Date("2027-01-01T00:00:00+08:00").getTime();
+function sT(p,ms){const d=Math.max(0,ms);document.getElementById(p+"-d").textContent=String(Math.floor(d/864e5)).padStart(2,"0");document.getElementById(p+"-h").textContent=String(Math.floor(d%864e5/36e5)).padStart(2,"0");document.getElementById(p+"-m").textContent=String(Math.floor(d%36e5/6e4)).padStart(2,"0");document.getElementById(p+"-s").textContent=String(Math.floor(d%6e4/1e3)).padStart(2,"0")}
+function tick(){const n=Date.now();sT("xmas",xm-n);sT("ny",ny-n);document.getElementById("ph-clock").textContent="Philippine Time: "+new Date(n).toLocaleString("en-PH",{timeZone:"Asia/Manila"})}
+tick();setInterval(tick,1e3);
+const sn=document.getElementById("snow");for(let i=0;i<45;i++){const f=document.createElement("div");f.textContent="❄️";f.style.cssText=position:absolute;color:#fff;left:${Math.random()*100}%;top:-20px;font-size:${Math.random()*14+10}px;opacity:${Math.random()};animation:fall ${Math.random()*5+3}s linear infinite;sn.appendChild(f)}
+</script>
