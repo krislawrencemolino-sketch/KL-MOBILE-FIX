@@ -163,17 +163,62 @@ footer{border-top:1px solid rgba(255,215,0,.3);padding-top:20px;margin-top:36px;
   </footer>
 </main>
 <script>
-const awit=document.getElementById("himig-file"),vol=document.getElementById("lakas-ng-tunog"),vl=document.getElementById("vol-label"),btn=document.getElementById("tugtog-btn"),hp=document.getElementById("hero-play"),st=document.getElementById("player-status");
-awit.volume=Number(vol.value);
-async function t(f){if(awit.paused||f){try{await awit.play()}catch(e){st.textContent="Error: "+e.name+" - "+e.message}}else{awit.pause()}}
-document.getElementById("enter-btn").onclick=()=>{document.getElementById("intro").classList.add("hidden");t(true)};btn.onclick=()=>t(false);hp.onclick=()=>t(false);
-vol.oninput=()=>{awit.volume=Number(vol.value);vl.textContent=vol.value};
-awit.onplay=()=>{btn.textContent="Pause";hp.textContent="⏸️ PAUSE CHRISTMAS MUSIC";st.textContent="Playing: carol.mp3"};
-awit.onpause=()=>{btn.textContent="Play";hp.textContent="▶️ PLAY CHRISTMAS MUSIC";st.textContent="Paused"};
-document.querySelectorAll(".tier").forEach(b=>b.onclick=()=>{document.querySelectorAll(".tier").forEach(x=>x.classList.remove("active"));b.classList.add("active");document.getElementById("selected-amount").textContent="Selected: "+b.dataset.amt+" — scan the GCash QR above."});
-const xm=new Date("2026-12-25T00:00:00+08:00").getTime(),ny=new Date("2027-01-01T00:00:00+08:00").getTime();
-function sT(p,ms){const d=Math.max(0,ms);document.getElementById(p+"-d").textContent=String(Math.floor(d/864e5)).padStart(2,"0");document.getElementById(p+"-h").textContent=String(Math.floor(d%864e5/36e5)).padStart(2,"0");document.getElementById(p+"-m").textContent=String(Math.floor(d%36e5/6e4)).padStart(2,"0");document.getElementById(p+"-s").textContent=String(Math.floor(d%6e4/1e3)).padStart(2,"0")}
-function tick(){const n=Date.now();sT("xmas",xm-n);sT("ny",ny-n);document.getElementById("ph-clock").textContent="Philippine Time: "+new Date(n).toLocaleString("en-PH",{timeZone:"Asia/Manila"})}
-tick();setInterval(tick,1e3);
-const sn=document.getElementById("snow");for(let i=0;i<45;i++){const f=document.createElement("div");f.textContent="❄️";f.style.cssText=position:absolute;color:#fff;left:${Math.random()*100}%;top:-20px;font-size:${Math.random()*14+10}px;opacity:${Math.random()};animation:fall ${Math.random()*5+3}s linear infinite;sn.appendChild(f)}
+const awit=document.getElementById("himig-file");
+const vol=document.getElementById("lakas-ng-tunog");
+const vl=document.getElementById("vol-label");
+const btn=document.getElementById("tugtog-btn");
+const hp=document.getElementById("hero-play");
+const st=document.getElementById("player-status");
+if(awit&&vol){awit.volume=Number(vol.value)}
+async function t(f){
+  if(!awit){return}
+  if(awit.paused||f){
+    try{await awit.play()}
+    catch(e){if(st){st.textContent="Error: "+e.name+" - "+e.message}}
+  }else{awit.pause()}
+}
+document.getElementById("enter-btn").onclick=function(){
+  document.getElementById("intro").classList.add("hidden");
+  t(true);
+};
+if(btn){btn.onclick=function(){t(false)}}
+if(hp){hp.onclick=function(){t(false)}}
+if(vol){vol.oninput=function(){awit.volume=Number(vol.value);if(vl){vl.textContent=vol.value}}}
+if(awit){
+  awit.onplay=function(){if(btn){btn.textContent="Pause"}if(hp){hp.textContent="PAUSE CHRISTMAS MUSIC"}if(st){st.textContent="Playing: carol.mp3"}};
+  awit.onpause=function(){if(btn){btn.textContent="Play"}if(hp){hp.textContent="PLAY CHRISTMAS MUSIC"}if(st){st.textContent="Paused"}};
+}
+document.querySelectorAll(".tier").forEach(function(b){
+  b.onclick=function(){
+    document.querySelectorAll(".tier").forEach(function(x){x.classList.remove("active")});
+    b.classList.add("active");
+    document.getElementById("selected-amount").textContent="Selected: "+b.dataset.amt;
+  };
+});
+const xm=new Date("2026-12-25T00:00:00+08:00").getTime();
+const ny=new Date("2027-01-01T00:00:00+08:00").getTime();
+function sT(p,ms){
+  const d=Math.max(0,ms);
+  document.getElementById(p+"-d").textContent=String(Math.floor(d/86400000)).padStart(2,"0");
+  document.getElementById(p+"-h").textContent=String(Math.floor((d%86400000)/3600000)).padStart(2,"0");
+  document.getElementById(p+"-m").textContent=String(Math.floor((d%3600000)/60000)).padStart(2,"0");
+  document.getElementById(p+"-s").textContent=String(Math.floor((d%60000)/1000)).padStart(2,"0");
+}
+function tick(){
+  const n=Date.now();
+  sT("xmas",xm-n);
+  sT("ny",ny-n);
+  document.getElementById("ph-clock").textContent="Philippine Time: "+new Date(n).toLocaleString("en-PH",{timeZone:"Asia/Manila"});
+}
+tick();
+setInterval(tick,1000);
+const sn=document.getElementById("snow");
+for(let i=0;i<45;i++){
+  const f=document.createElement("div");
+  f.textContent="*";
+  f.style.cssText="position:absolute;color:#fff;left:"+(Math.random()*100)+"%;top:-20px;font-size:"+(Math.random()*14+10)+"px;opacity:"+Math.random()+";animation:fall "+(Math.random()*5+3)+"s linear infinite";
+  sn.appendChild(f);
+}
 </script>
+</body>
+</html>
