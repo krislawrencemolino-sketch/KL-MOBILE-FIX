@@ -1,1 +1,169 @@
+KRIS LAURENCE MOLINO: <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KL MOBILE FIX 🎄 Christmas Caroling 2026</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  background: linear-gradient(135deg, #0b3d0b, #8b0000);
+  color: white;
+  text-align: center;
+  font-family: Arial, sans-serif;
+  padding: 40px 15px;
+}
+.snow {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+h1 { color: #ffd700; font-size: 44px; margin: 20px 0; text-shadow: 3px 3px 6px #000; position: relative; z-index: 2; }
+h2 { color: #fff; font-size: 30px; margin: 15px 0; position: relative; z-index: 2; }
+p { font-size: 19px; margin: 12px 0; line-height: 1.7; position: relative; z-index: 2; }
+.btn {
+  display: inline-block;
+  background: #ffd700;
+  color: #8b0000;
+  padding: 16px 34px;
+  border: none;
+  border-radius: 50px;
+  font-size: 21px;
+  font-weight: bold;
+  margin: 10px;
+  cursor: pointer;
+  position: relative;
+  z-index: 2;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+}
+.amount-btn { background: #fff; color: #8b0000; padding: 12px 22px; font-size: 18px; margin: 8px; }
+.countdown {
+  background: rgba(0,0,0,0.35);
+  padding: 28px;
+  border-radius: 20px;
+  margin: 35px auto;
+  max-width: 520px;
+  position: relative;
+  z-index: 2;
+}
+.time { display: inline-block; margin: 10px; font-size: 34px; font-weight: bold; color: #ffd700; }
+.section { margin: 45px 0; position: relative; z-index: 2; }
+.namamasko { font-size: 28px; color: #ffd700; font-weight: bold; margin: 20px 0; }
+.qr-code {
+  width: 240px; height: 240px;
+  background: white;
+  padding: 12px;
+  border-radius: 15px;
+  margin: 20px auto;
+  display: block;
+}
+.gcash-name { font-size: 22px; color: #ffd700; font-weight: bold; }
+</style>
+</head>
+<body>
 
+<div class="snow" id="snow"></div>
+
+<h1>🎄 Merry Christmas! 🎄</h1>
+<h2>KL MOBILE FIX</h2>
+<p class="namamasko">🎶 Namamasko Po! ✨</p>
+<p>Welcome to our Christmas Caroling 2026!</p>
+<p>Let the magic of Christmas begin! 🎅</p>
+
+<button class="btn" onclick="playMusic()">▶ PLAY MUSIC</button>
+
+<audio id="bgMusic" loop>
+  <source src="carol.mp3" type="audio/mpeg">
+
+
+<div class="countdown">
+  <h3>🎅 Holiday Countdown</h3>
+  <p>The magic of Christmas is coming!</p>
+  <div>
+    <span class="time" id="days">00</span>DAYS
+    <span class="time" id="hours">00</span>HOURS
+    <span class="time" id="mins">00</span>MINS
+    <span class="time" id="secs">00</span>SECS
+  </div>
+</div>
+
+<div class="section">
+  <h2>🎶 Christmas Caroling Mix</h2>
+  <p>All Christmas Songs in One! 🎵</p>
+  <p>Click the button and enjoy! 🔊</p>
+</div>
+
+<div class="section">
+  <h2>🙏 Send Your Love & Blessings</h2>
+  <p>Namamasko po! Kung kayo po ay masaya sa aming caroling, pwede po kayong magpadala ng kahit anong halaga! 🥰</p>
+  
+  <button class="btn amount-btn">₱20</button>
+  <button class="btn amount-btn">₱50</button>
+  <button class="btn amount-btn">₱100</button>
+  <button class="btn amount-btn">₱200</button>
+  <button class="btn amount-btn">₱500</button>
+
+  <img src="gcash.png" class="qr-code" alt="GCash QR">
+  <p class="gcash-name">GCash: KRIS LAURENCE</p>
+  <p>Scan the QR code po! Salamat po! ❤️</p>
+</div>
+
+<div class="section">
+  <h2>🎁 Christmas Greetings</h2>
+  <p>May your Christmas be filled with love, happiness, laughter, and wonderful memories! 🥰</p>
+  <p>May the coming year bring you success, peace, and countless blessings! 🙏</p>
+  <h2>🎅 Merry Christmas! 🎄</h2>
+  <h2>🎉 AND HAPPY NEW YEAR 2027! 🎆</h2>
+  <p>🛠️ KL MOBILE FIX</p>
+  <p>Your Trusted Cellphone Technician</p>
+  <p>❤️ From our family to yours</p>
+  <p>🙏 Salamat po sa lahat ng pagmamahal at suporta!</p>
+</div>
+
+<script>
+function playMusic() {
+  var audio = document.getElementById("bgMusic");
+  audio.play();
+}
+
+const christmas = new Date("Dec 25, 2026 00:00:00").getTime();
+setInterval(() => {
+  const now = new Date().getTime();
+  const diff = christmas - now;
+  const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+  const h = Math.
+[12/24/2026 1:37 AM] kris: floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+  const m = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+  const s = Math.floor((diff % (1000 * 60)) / 1000);
+  document.getElementById("days").innerText = String(d).padStart(2,"0");
+  document.getElementById("hours").innerText = String(h).padStart(2,"0");
+  document.getElementById("mins").innerText = String(m).padStart(2,"0");
+  document.getElementById("secs").innerText = String(s).padStart(2,"0");
+}, 1000);
+
+const snowContainer = document.getElementById("snow");
+for(let i=0; i<50; i++) {
+  const snow = document.createElement("div");
+  snow.innerHTML = "❄";
+  snow.style.position = "absolute";
+  snow.style.color = "white";
+  snow.style.left = Math.random() * 100 + "%";
+  snow.style.top = "-20px";
+  snow.style.fontSize = Math.random() * 15 + 10 + "px";
+  snow.style.opacity = Math.random();
+  snow.style.animation = fall ${Math.random() * 5 + 3}s linear infinite;
+  snowContainer.appendChild(snow);
+}
+
+const styleSheet = document.createElement("style");
+styleSheet.innerText = `
+@keyframes fall {
+  to { transform: translateY(100vh); }
+}`;
+document.head.appendChild(styleSheet);
+</script>
+
+</body>
+</html>
